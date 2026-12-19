@@ -569,7 +569,8 @@ def _swift_test_impl(ctx):
             ),
         ),
         OutputGroupInfo(
-            **supplemental_compilation_output_groups(*all_supplemental_outputs),
+            _swift_runtime_dynamic_libraries = linking_outputs.runtime_dynamic_libraries,
+            **supplemental_compilation_output_groups(*all_supplemental_outputs)
         ),
         coverage_common.instrumented_files_info(
             ctx,
@@ -604,6 +605,10 @@ def _swift_test_impl(ctx):
 
 swift_test = rule(
     attrs = dicts.add(
+        {
+            "_aspect_rule_hints": attr.label_list(default = [Label("//swift/internal:executable_runfiles_describer")]),
+            "_runfiles_group_attrs": attr.string_list(default = ["data", "deps", "srcs"]),
+        },
         binary_rule_attrs(
             additional_deps_aspects = [_test_discovery_symbol_graph_aspect],
             additional_deps_providers = [[SwiftCompilerPluginInfo]],
