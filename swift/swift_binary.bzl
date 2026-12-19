@@ -287,7 +287,10 @@ def _swift_binary_impl(ctx):
             extensions = ["swift"],
             source_attributes = ["srcs"],
         ),
-        OutputGroupInfo(**output_groups),
+        OutputGroupInfo(
+            _swift_runtime_dynamic_libraries = linking_outputs.runtime_dynamic_libraries,
+            **output_groups
+        ),
         SwiftInfo(
             modules = [
                 create_swift_module_context(
@@ -353,6 +356,10 @@ def _swift_binary_impl(ctx):
 
 swift_binary = rule(
     attrs = dicts.add(
+        {
+            "_aspect_rule_hints": attr.label_list(default = [Label("//swift/internal:executable_runfiles_describer")]),
+            "_runfiles_group_attrs": attr.string_list(default = ["data", "deps", "srcs"]),
+        },
         binary_rule_attrs(
             additional_deps_providers = [[SwiftCompilerPluginInfo]],
             stamp_default = -1,
