@@ -1,0 +1,1 @@
+transitive swift fixture
