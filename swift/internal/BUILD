@@ -1,7 +1,13 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load(":executable_runfiles.bzl", "swift_executable_runfiles_describer")
 
 licenses(["notice"])
+
+swift_executable_runfiles_describer(
+    name = "executable_runfiles_describer",
+    visibility = ["//swift:__pkg__"],
+)
 
 # Indirection needed to prevent using `objc_library` outside of macOS
 alias(
